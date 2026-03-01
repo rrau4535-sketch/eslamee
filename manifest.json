@@ -1,0 +1,29 @@
+{
+  "name": "الموسوعة الإسلامية",
+  "short_name": "إسلامية",
+  "description": "قرآن كريم، مواقيت صلاة، بوصلة قبلة، أذكار وأدعية",
+  "start_url": "/eslame/",
+  "scope": "/eslame/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060d0a",
+  "theme_color": "#060d0a",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["lifestyle", "religion"],
+  "icons": [
+    { "src": "/eslame/icons/icon-72.png",   "sizes": "72x72",   "type": "image/png", "purpose": "any maskable" },
+    { "src": "/eslame/icons/icon-96.png",   "sizes": "96x96",   "type": "image/png", "purpose": "any maskable" },
+    { "src": "/eslame/icons/icon-128.png",  "sizes": "128x128", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/eslame/icons/icon-192.png",  "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/eslame/icons/icon-512.png",  "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "screenshots": [
+    { "src": "/eslame/screenshots/screen1.png", "sizes": "540x720", "type": "image/png", "form_factor": "narrow" }
+  ],
+  "shortcuts": [
+    { "name": "مواقيت الصلاة", "url": "/eslame/prayer.html", "icons": [{"src": "/eslame/icons/icon-96.png", "sizes": "96x96"}] },
+    { "name": "القرآن الكريم",  "url": "/eslame/quran.html",  "icons": [{"src": "/eslame/icons/icon-96.png", "sizes": "96x96"}] },
+    { "name": "بوصلة القبلة",   "url": "/eslame/qibla.html",  "icons": [{"src": "/eslame/icons/icon-96.png", "sizes": "96x96"}] }
+  ]
+}

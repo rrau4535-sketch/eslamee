@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الموسوعة الإسلامية</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0c1a12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="الموسوعة الإسلامية">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:      #080f0a;
+  --bg2:     #0c1710;
+  --surf:    #111d14;
+  --surf2:   #172218;
+  --surf3:   #1e2e20;
+  --bdr:     rgba(196,160,60,0.18);
+  --bdr-h:   rgba(196,160,60,0.5);
+  --gold:    #c4a03c;
+  --gold-l:  #e0bc5a;
+  --gold-d:  #8a6e26;
+  --glow:    rgba(196,160,60,0.22);
+  --grn:     #2a5c38;
+  --grn-l:   #3d7a50;
+  --tx:      #f0e8d8;
+  --tx2:     #b8a890;
+  --tx3:     #7a6e5e;
+  --ease:    cubic-bezier(.4,0,.2,1);
+}
+body.light {
+  --bg:#f4efe4; --bg2:#ede7d8; --surf:#fdf9f2; --surf2:#f4ede0; --surf3:#ede5d4;
+  --bdr:rgba(100,70,10,.14); --bdr-h:rgba(100,70,10,.4);
+  --gold:#7a5a10; --gold-l:#9a7220; --gold-d:#c8a84a; --glow:rgba(122,90,16,.15);
+  --tx:#1a1208; --tx2:#5a4a30; --tx3:#8a7a60;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Noto Naskh Arabic',serif;
+  background:var(--bg); color:var(--tx);
+  overflow-x:hidden;
+  transition:background .35s var(--ease),color .35s var(--ease);
+}
+
+/* Geometric pattern */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    repeating-linear-gradient(60deg,transparent,transparent 40px,rgba(196,160,60,.022) 40px,rgba(196,160,60,.022) 41px),
+    repeating-linear-gradient(-60deg,transparent,transparent 40px,rgba(196,160,60,.022) 40px,rgba(196,160,60,.022) 41px);
+  pointer-events:none;z-index:0;
+}
+
+/* ── HEADER ── */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  padding:0 24px;
+  transition:all .35s var(--ease);
+}
+header.scrolled{
+  background:rgba(8,15,10,.93);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--bdr);
+}
+body.light header.scrolled{background:rgba(244,239,228,.93);}
+
+.hdr{
+  max-width:1200px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 0;
+}
+
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-mark{
+  width:40px;height:40px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.25rem;
+  box-shadow:0 4px 14px var(--glow);
+  flex-shrink:0;
+}
+.logo-txt{
+  font-family:'Amiri',serif;font-size:1.2rem;
+  color:var(--gold-l);font-weight:700;
+}
+
+.desk-nav{display:flex;align-items:center;gap:4px;}
+.nl{
+  color:var(--tx2);text-decoration:none;
+  font-size:.93rem;padding:8px 16px;
+  border-radius:30px;border:1px solid transparent;
+  transition:all .2s;
+}
+.nl:hover{color:var(--gold-l);border-color:var(--bdr);background:rgba(196,160,60,.06);}
+.nl-cta{
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  color:var(--bg)!important;font-weight:700;
+  padding:9px 20px;border-radius:30px;
+  box-shadow:0 4px 14px var(--glow);
+}
+.nl-cta:hover{transform:translateY(-2px);box-shadow:0 8px 22px var(--glow)!important;border-color:transparent!important;}
+
+.hdr-acts{display:flex;align-items:center;gap:8px;}
+.bti{
+  width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--bdr);background:var(--surf);
+  color:var(--tx2);font-size:.95rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.bti:hover{border-color:var(--bdr-h);color:var(--gold);}
+
+.burger{
+  display:none;flex-direction:column;gap:5px;
+  cursor:pointer;padding:8px;border:none;background:none;
+}
+.burger span{display:block;width:20px;height:2px;background:var(--tx2);border-radius:2px;transition:all .3s var(--ease);}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.burger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+.mob-nav{
+  display:none;position:fixed;inset:0;top:68px;
+  background:var(--bg);z-index:850;
+  padding:28px 20px;flex-direction:column;gap:8px;
+  border-top:1px solid var(--bdr);
+}
+.mob-nav.open{display:flex;}
+.mob-nav .nl{font-size:1.05rem;padding:13px 18px;border:1px solid var(--bdr);border-radius:12px;text-align:center;}
+
+/* ── HERO ── */
+.hero{
+  min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:120px 24px 80px;
+  position:relative;overflow:hidden;z-index:1;
+}
+.hero::before{
+  content:'';position:absolute;
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(42,92,56,.3) 0%,transparent 65%);
+  top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;
+  width:350px;height:350px;
+  background:radial-gradient(circle,var(--glow) 0%,transparent 70%);
+  top:15%;right:-5%;pointer-events:none;
+}
+
+.h-star{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:min(580px,88vw);height:min(580px,88vw);
+  opacity:.04;pointer-events:none;
+  animation:spin 70s linear infinite;
+}
+body.light .h-star{opacity:.07;}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+
+.h-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(196,160,60,.1);border:1px solid var(--bdr-h);
+  border-radius:30px;padding:7px 18px;
+  font-size:.82rem;color:var(--gold-l);
+  margin-bottom:28px;
+  animation:fdDown .7s var(--ease) both;
+}
+.h-badge::before,.h-badge::after{content:'✦';font-size:.65rem;}
+
+@keyframes fdDown{from{opacity:0;transform:translateY(-14px);}to{opacity:1;transform:none;}}
+@keyframes fdUp  {from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+@keyframes fdIn  {from{opacity:0;}to{opacity:1;}}
+
+.h-title{
+  font-family:'Amiri',serif;
+  font-size:clamp(2.6rem,8vw,5.5rem);
+  line-height:1.15;color:var(--tx);
+  margin-bottom:8px;
+  animation:fdUp .8s .1s var(--ease) both;
+}
+.h-gold{
+  background:linear-gradient(135deg,var(--gold),var(--gold-l) 60%,var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  display:block;
+}
+.h-type{
+  font-family:'Amiri',serif;
+  font-size:clamp(1.1rem,2.8vw,1.7rem);
+  color:var(--tx2);margin-bottom:38px;
+  min-height:2.2em;
+  animation:fdUp .8s .2s var(--ease) both;
+}
+#cursor{display:inline-block;width:2px;height:1.1em;background:var(--gold);margin-right:3px;vertical-align:middle;animation:blink 1s step-end infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+.h-acts{
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:center;
+  animation:fdUp .8s .3s var(--ease) both;
+}
+
+.btn-p{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  color:#0c1008;font-family:'Noto Naskh Arabic',serif;
+  font-weight:700;font-size:1rem;
+  padding:13px 30px;border:none;border-radius:30px;
+  cursor:pointer;text-decoration:none;
+  box-shadow:0 4px 18px var(--glow);
+  transition:all .25s var(--ease);
+}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 10px 30px var(--glow);}
+
+.btn-s{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--tx2);
+  font-family:'Noto Naskh Arabic',serif;
+  font-weight:500;font-size:1rem;
+  padding:13px 30px;border:1px solid var(--bdr-h);
+  border-radius:30px;cursor:pointer;text-decoration:none;
+  transition:all .25s var(--ease);
+}
+.btn-s:hover{border-color:var(--gold);color:var(--gold-l);background:rgba(196,160,60,.05);}
+
+.h-stats{
+  display:flex;flex-wrap:wrap;justify-content:center;
+  gap:0;margin-top:64px;
+  border:1px solid var(--bdr);border-radius:20px;
+  overflow:hidden;background:var(--surf);
+  animation:fdIn 1s .5s var(--ease) both;
+  max-width:520px;width:100%;
+}
+.stat{flex:1;min-width:110px;padding:22px 16px;text-align:center;position:relative;}
+.stat+.stat::before{content:'';position:absolute;top:20%;right:0;width:1px;height:60%;background:var(--bdr);}
+.sn{display:block;font-family:'Amiri',serif;font-size:2rem;font-weight:700;color:var(--gold-l);line-height:1;margin-bottom:4px;}
+.sl{font-size:.8rem;color:var(--tx3);}
+
+.scroll-hint{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:var(--tx3);font-size:.72rem;
+  animation:fdIn 2s 1.2s both;
+}
+.s-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;animation:sBounce 1.5s ease-in-out infinite;}
+@keyframes sBounce{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(7px);opacity:.3}}
+
+/* ── SECTIONS ── */
+section{position:relative;z-index:1;}
+.wrap{max-width:1200px;margin:0 auto;padding:90px 24px;}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--gold);font-size:.8rem;letter-spacing:2px;
+  margin-bottom:14px;
+}
+.eyebrow::before,.eyebrow::after{content:'';display:block;width:22px;height:1px;background:var(--gold);}
+
+.sh{font-family:'Amiri',serif;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.2;color:var(--tx);margin-bottom:14px;}
+.ssub{color:var(--tx2);font-size:.97rem;line-height:1.85;max-width:480px;}
+
+/* FEATURES */
+.feat-sec{background:var(--bg2);}
+.feat-lay{display:grid;grid-template-columns:1fr 1.65fr;gap:80px;align-items:center;}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
+.fc{
+  background:var(--surf);border:1px solid var(--bdr);border-radius:18px;
+  padding:26px 20px;text-decoration:none;color:inherit;
+  transition:all .3s var(--ease);display:flex;flex-direction:column;gap:10px;
+  position:relative;overflow:hidden;
+}
+.fc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(196,160,60,.06),transparent);opacity:0;transition:opacity .3s;}
+.fc:hover{border-color:var(--bdr-h);transform:translateY(-4px);box-shadow:0 16px 44px rgba(0,0,0,.4);}
+.fc:hover::before{opacity:1;}
+.fc.big{grid-column:span 2;flex-direction:row;gap:22px;align-items:flex-start;}
+
+.fi{
+  width:50px;height:50px;border-radius:12px;
+  background:linear-gradient(135deg,var(--grn),var(--grn-l));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(42,92,56,.4);
+}
+.fc.big .fi{width:58px;height:58px;font-size:1.5rem;background:linear-gradient(135deg,var(--gold-d),var(--gold));box-shadow:0 4px 14px var(--glow);}
+
+.ft{font-family:'Amiri',serif;font-size:1.15rem;color:var(--tx);font-weight:700;}
+.fd{font-size:.86rem;color:var(--tx2);line-height:1.7;flex:1;}
+.fa{color:var(--gold);font-size:.85rem;margin-top:auto;opacity:0;transform:translateX(4px);transition:all .2s;}
+.fc:hover .fa{opacity:1;transform:none;}
+
+/* QUICK */
+.qsec{background:var(--bg);}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:54px;}
+.qc{
+  background:var(--surf);border:1px solid var(--bdr);border-radius:18px;
+  padding:30px 18px;text-align:center;text-decoration:none;color:inherit;
+  transition:all .3s var(--ease);display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.qc:hover{border-color:var(--bdr-h);background:var(--surf2);transform:translateY(-5px);box-shadow:0 12px 38px rgba(0,0,0,.3);}
+.qe{font-size:2rem;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3));}
+.ql{font-size:.92rem;font-weight:600;color:var(--tx2);transition:color .2s;}
+.qc:hover .ql{color:var(--gold-l);}
+
+/* INSTALL */
+.isec{background:var(--bg2);}
+.ibanner{
+  background:linear-gradient(135deg,var(--surf2),var(--surf3));
+  border:1px solid var(--bdr);border-radius:26px;
+  padding:56px;display:flex;align-items:center;justify-content:space-between;
+  gap:40px;position:relative;overflow:hidden;
+}
+.ibanner::before{content:'';position:absolute;width:380px;height:380px;background:radial-gradient(circle,var(--glow),transparent 70%);top:-100px;left:-100px;pointer-events:none;}
+.ifeats{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;}
+.ifeat{display:flex;align-items:center;gap:7px;font-size:.88rem;color:var(--tx2);}
+.ifeat::before{content:'✓';color:var(--gold);font-weight:700;}
+.ivisual{
+  flex-shrink:0;width:150px;height:150px;
+  background:linear-gradient(135deg,var(--grn),var(--grn-l));
+  border-radius:34px;display:flex;align-items:center;justify-content:center;
+  font-size:4.5rem;box-shadow:0 20px 54px rgba(42,92,56,.4);
+}
+
+/* FOOTER */
+footer{background:var(--surf);border-top:1px solid var(--bdr);position:relative;z-index:1;}
+.ftop{max-width:1200px;margin:0 auto;padding:64px 24px 44px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;}
+.fbrand p{font-size:.88rem;color:var(--tx3);line-height:1.9;margin:14px 0 22px;}
+.sr{display:flex;gap:9px;flex-wrap:wrap;}
+.sp{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:9px 16px;border:1px solid var(--bdr);border-radius:30px;
+  color:var(--tx2);text-decoration:none;font-size:.83rem;
+  transition:all .2s;
+}
+.sp:hover{border-color:var(--bdr-h);color:var(--gold-l);background:var(--surf2);}
+.fcol h5{font-family:'Amiri',serif;font-size:1.05rem;color:var(--gold-l);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--bdr);}
+.fcol a{display:block;color:var(--tx3);text-decoration:none;font-size:.88rem;padding:5px 0;transition:color .2s,padding .2s;}
+.fcol a:hover{color:var(--gold-l);padding-right:5px;}
+.fbot{border-top:1px solid var(--bdr);padding:22px 24px;text-align:center;color:var(--tx3);font-size:.83rem;}
+.fbot span{color:var(--gold);}
+
+/* FABS */
+.fabs{position:fixed;bottom:26px;left:26px;display:flex;flex-direction:column;gap:11px;z-index:800;}
+.fab{display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;transition:all .25s var(--ease);color:white;font-size:1rem;}
+.fab-r{width:50px;height:50px;border-radius:50%;background:var(--surf2);border:1px solid var(--bdr);color:var(--tx2);}
+.fab-r:hover{border-color:var(--gold);color:var(--gold-l);transform:scale(1.1);}
+.fab-i{
+  background:linear-gradient(135deg,var(--gold),var(--gold-l));
+  color:#0c1008!important;
+  font-family:'Noto Naskh Arabic',serif;font-weight:700;font-size:.85rem;
+  padding:13px 18px;border-radius:30px;white-space:nowrap;
+  box-shadow:0 4px 18px var(--glow);display:none;gap:7px;
+}
+.fab-i.show{display:flex;}
+.fab-i:hover{transform:translateY(-3px);box-shadow:0 10px 28px var(--glow);}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+.rev.d1{transition-delay:.1s;}.rev.d2{transition-delay:.2s;}.rev.d3{transition-delay:.3s;}
+.rev.on{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .desk-nav{display:none;}
+  .burger{display:flex;}
+  .feat-lay{grid-template-columns:1fr;gap:40px;}
+  .feat-lay .intro{text-align:center;}
+  .feat-lay .intro .ssub{margin:0 auto;}
+  .ibanner{flex-direction:column;padding:38px 28px;text-align:center;}
+  .ibanner .ssub{margin:0 auto;}
+  .ifeats{justify-content:center;}
+  .ivisual{display:none;}
+  .ftop{grid-template-columns:1fr 1fr;gap:36px;}
+  .fbrand{grid-column:span 2;}
+}
+@media(max-width:600px){
+  .wrap{padding:64px 18px;}
+  .feat-grid{grid-template-columns:1fr;}
+  .fc.big{flex-direction:column;}
+  .qgrid{grid-template-columns:1fr 1fr;}
+  .ftop{grid-template-columns:1fr;}
+  .fbrand{grid-column:1;}
+  .fabs{bottom:18px;left:18px;}
+}
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--gold-d);border-radius:3px;}
+::selection{background:var(--glow);color:var(--gold-l);}
+</style>
+<script src="app-init.js"></script>
+</head>
+<body>
+
+<header id="H">
+  <div class="hdr">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">🌙</div>
+      <span class="logo-txt">الموسوعة الإسلامية</span>
+    </a>
+    <nav class="desk-nav">
+      <a href="ahads.html" class="nl">الأحاديث</a>
+      <a href="quran.html"  class="nl">القرآن</a>
+      <a href="adaya.html"  class="nl">الدعاء</a>
+      <a href="adhkar.html" class="nl">الأذكار</a>
+      <a href="cbha.html"   class="nl nl-cta">📿 السبحة</a>
+      <a href="qibla.html"  class="nl nl-cta">🕌 القبلة</a>
+    </nav>
+    <div class="hdr-acts">
+      <button class="bti" id="themeBtn" onclick="toggleTheme()">🌓</button>
+      <button class="burger" id="burger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<nav class="mob-nav" id="mobNav">
+  <a href="ahads.html" class="nl">📚 الأحاديث</a>
+  <a href="quran.html"  class="nl">📖 القرآن</a>
+  <a href="adaya.html"  class="nl">🤲 الدعاء</a>
+  <a href="adhkar.html" class="nl">🌿 الأذكار</a>
+  <a href="cbha.html"   class="nl nl-cta">📿 جرّب السبحة</a>
+  <a href="qibla.html"  class="nl nl-cta">🕌 القبلة والمساجد</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="h-star" viewBox="0 0 200 200" fill="none">
+    <path d="M100 0 L120 80 L200 100 L120 120 L100 200 L80 120 L0 100 L80 80Z" fill="#c4a03c"/>
+    <path d="M100 20 L115 80 L175 100 L115 120 L100 180 L85 120 L25 100 L85 80Z" fill="none" stroke="#c4a03c" stroke-width=".6"/>
+    <path d="M100 40 L112 80 L152 100 L112 120 L100 160 L88 120 L50 100 L88 80Z" fill="none" stroke="#c4a03c" stroke-width=".4"/>
+  </svg>
+
+  <div class="h-badge">الموسوعة الإسلامية المتكاملة</div>
+
+  <h1 class="h-title">
+    <span class="h-gold">بسم الله</span>
+    الرحمن الرحيم
+  </h1>
+
+  <p class="h-type">
+    <span id="tw"></span><span id="cursor"></span>
+  </p>
+
+  <div class="h-acts">
+    <a href="quran.html"  class="btn-p">📖 ابدأ مع القرآن</a>
+    <a href="adhkar.html" class="btn-s">🌿 الأذكار اليومية</a>
+  </div>
+
+  <div class="h-stats">
+    <div class="stat"><span class="sn">+١٠٠</span><span class="sl">ذكر يومي</span></div>
+    <div class="stat"><span class="sn">+٥٠</span><span class="sl">حديث نبوي</span></div>
+    <div class="stat"><span class="sn">٢٤/٧</span><span class="sl">متاح دائماً</span></div>
+  </div>
+
+  <div class="scroll-hint"><div class="s-dot"></div>اسحب للأسفل</div>
+</section>
+
+<!-- FEATURES -->
+<section class="feat-sec">
+  <div class="wrap">
+    <div class="feat-lay">
+      <div class="intro rev">
+        <div class="eyebrow">خدماتنا</div>
+        <h2 class="sh">كل ما تحتاجه<br>في مكان واحد</h2>
+        <p class="ssub">منصة إسلامية شاملة تجمع القرآن والسنة والأذكار بتجربة مستخدم عصرية وأنيقة.</p>
+      </div>
+      <div class="feat-grid">
+        <a href="cbha.html" class="fc big rev">
+          <div class="fi">📿</div>
+          <div>
+            <div class="ft">السبحة الإلكترونية</div>
+            <div class="fd">سبحة تفاعلية احترافية بدائرة تقدم ذهبية، تعمل بالضغط وتحفظ عددك مع اهتزاز خفيف وتصميم فاخر</div>
+            <div class="fa">← جرّب الآن</div>
+          </div>
+        </a>
+        <a href="quran.html"  class="fc rev d1"><div class="fi">📖</div><div class="ft">القرآن الكريم</div><div class="fd">اقرأ واستمع مع التفسير</div><div class="fa">←</div></a>
+        <a href="adhkar.html" class="fc rev d2"><div class="fi">🤲</div><div class="ft">الأذكار</div><div class="fd">أذكار الصباح والمساء</div><div class="fa">←</div></a>
+        <a href="ahads.html"  class="fc rev d1"><div class="fi">💡</div><div class="ft">الأحاديث</div><div class="fd">أحاديث صحيحة مع الشرح</div><div class="fa">←</div></a>
+        <a href="adaya.html"  class="fc rev d2"><div class="fi">🌙</div><div class="ft">الأدعية</div><div class="fd">أدعية من القرآن والسنة</div><div class="fa">←</div></a>
+        <a href="qibla.html"  class="fc rev d1"><div class="fi">🕌</div><div class="ft">القبلة والمساجد</div><div class="fd">بوصلة دقيقة وأقرب مسجد إليك</div><div class="fa">←</div></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK ACCESS -->
+<section class="qsec">
+  <div class="wrap">
+    <div style="text-align:center" class="rev">
+      <div class="eyebrow" style="justify-content:center">وصول سريع</div>
+      <h2 class="sh">الأكثر استخداماً</h2>
+    </div>
+    <div class="qgrid">
+      <a href="adhkar.html" class="qc rev">   <span class="qe">☀️</span><span class="ql">أذكار الصباح</span></a>
+      <a href="adhkar.html" class="qc rev d1"><span class="qe">🌙</span><span class="ql">أذكار المساء</span></a>
+      <a href="adaya.html"  class="qc rev d2"><span class="qe">🤲</span><span class="ql">دعاء الاستخارة</span></a>
+      <a href="quran.html"  class="qc rev d1"><span class="qe">📖</span><span class="ql">سورة الكهف</span></a>
+      <a href="cbha.html"   class="qc rev d2"><span class="qe">📿</span><span class="ql">السبحة</span></a>
+      <a href="qibla.html"  class="qc rev d3"><span class="qe">🕌</span><span class="ql">اتجاه القبلة</span></a>
+      <a href="ahads.html"  class="qc rev d3"><span class="qe">💎</span><span class="ql">حديث اليوم</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALL -->
+<section class="isec">
+  <div class="wrap">
+    <div class="ibanner rev">
+      <div>
+        <div class="eyebrow">تطبيق مجاني</div>
+        <h2 class="sh">نزّل التطبيق<br>على هاتفك</h2>
+        <p class="ssub">يعمل بدون إنترنت، بدون إعلانات، بدون تسجيل — فقط اضغط تثبيت</p>
+        <div class="ifeats">
+          <span class="ifeat">يعمل بدون نت</span>
+          <span class="ifeat">بدون إعلانات</span>
+          <span class="ifeat">خفيف وسريع</span>
+          <span class="ifeat">يحفّظ تقدمك</span>
+        </div>
+        <div style="margin-top:28px">
+          <button class="btn-p" id="iBannerBtn" onclick="installApp()" style="display:none">📲 تثبيت التطبيق</button>
+          <p id="iDone"  style="color:var(--tx2);font-size:.9rem;display:none">✓ التطبيق مثبّت على جهازك</p>
+          <p id="iHint"  style="color:var(--tx3);font-size:.88rem">افتح الموقع من Chrome أو Safari وسيظهر زر التثبيت تلقائياً 📱</p>
+        </div>
+      </div>
+      <div class="ivisual">🌙</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ftop">
+    <div class="fbrand">
+      <a href="index.html" class="logo" style="margin-bottom:12px;display:inline-flex">
+        <div class="logo-mark">🌙</div><span class="logo-txt">الموسوعة الإسلامية</span>
+      </a>
+      <p>مشروع صدقة جارية يهدف لنشر العلم الشرعي وتسهيل الوصول للأذكار والأحاديث الصحيحة بأسلوب عصري يناسب الجميع.</p>
+      <div class="sr">
+        <a href="https://wa.me/+201273319681" class="sp" target="_blank" rel="noopener">📱 واتساب</a>
+        <a href="https://www.tiktok.com/@31player5" class="sp" target="_blank" rel="noopener">🎵 تيك توك</a>
+        <a href="tel:*9*7*01068058364*" class="sp">💰 فودافون كاش</a>
+      </div>
+    </div>
+    <div class="fcol">
+      <h5>المحتوى</h5>
+      <a href="quran.html">القرآن الكريم</a>
+      <a href="adhkar.html">أذكار الصباح</a>
+      <a href="adhkar.html">أذكار المساء</a>
+      <a href="adaya.html">الأدعية</a>
+    </div>
+    <div class="fcol">
+      <h5>المزيد</h5>
+      <a href="ahads.html">الأحاديث النبوية</a>
+      <a href="cbha.html">السبحة الإلكترونية</a>
+      <a href="qibla.html">القبلة وأقرب مسجد</a>
+      <a href="prayer.html" class="feat-card">
+        <div class="feat-icon">🕐</div>
+        <div class="feat-name">مواقيت الصلاة</div>
+        <div class="feat-desc">أوقات الصلاة بدقة GPS مع أذان الحرم</div>
+      </a>
+      <a href="qapage.html" class="feat-card">
+        <div class="feat-icon">💬</div>
+        <div class="feat-name">الأسئلة الدينية</div>
+        <div class="feat-desc">اسأل وأجب مع المجتمع الإسلامي</div>
+      </a>
+    </div>
+    <div class="fcol">
+      <h5>فريق العمل</h5>
+      <a href="#">تطوير: مبرمج رؤف</a>
+      <a href="tel:*9*7*01068058364*">دعم المشروع 💛</a>
+    </div>
+  </div>
+  <div class="fbot">جميع الحقوق محفوظة © <span>2025</span> الموسوعة الإسلامية — نسألكم الدعاء</div>
+</footer>
+
+<div class="fabs">
+  <button class="fab fab-i" id="iFab" onclick="installApp()">📲 تثبيت</button>
+  <button class="fab fab-r" id="themeBtn2" onclick="toggleTheme()">🌓</button>
+</div>
+
+<script>
+/* Typewriter */
+const phrases=['صلِّ على النبي ﷺ','اللهم اجعلنا من أهل القرآن','سبحان الله وبحمده','لا إله إلا الله محمد رسول الله'];
+let pi=0,ci=0,del=false;
+const tw=document.getElementById('tw');
+function type(){
+  const p=phrases[pi];
+  tw.textContent=del?p.substring(0,ci-1):p.substring(0,ci+1);
+  del?ci--:ci++;
+  let s=del?40:120;
+  if(!del&&ci===p.length){s=2200;del=true;}
+  if(del&&ci===0){del=false;pi=(pi+1)%phrases.length;s=400;}
+  setTimeout(type,s);
+}
+window.addEventListener('load',type);
+
+/* Header scroll */
+const H=document.getElementById('H');
+window.addEventListener('scroll',()=>H.classList.toggle('scrolled',scrollY>30),{passive:true});
+
+/* Mobile menu */
+function toggleMenu(){
+  document.getElementById('mobNav').classList.toggle('open');
+  document.getElementById('burger').classList.toggle('open');
+}
+document.addEventListener('click',e=>{
+  const n=document.getElementById('mobNav'),b=document.getElementById('burger');
+  if(!n.contains(e.target)&&!b.contains(e.target)){n.classList.remove('open');b.classList.remove('open');}
+});
+
+/* Theme */
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  const l=document.body.classList.contains('light');
+  localStorage.setItem('theme',l?'light':'dark');
+  const ic=l?'🌙':'🌓';
+  document.getElementById('themeBtn').textContent=ic;
+  document.getElementById('themeBtn2').textContent=ic;
+}
+if(localStorage.getItem('theme')==='light'){
+  document.body.classList.add('light');
+  document.getElementById('themeBtn').textContent='🌙';
+  document.getElementById('themeBtn2').textContent='🌙';
+}
+
+/* Reveal */
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');});
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rev').forEach(el=>ro.observe(el));
+
+/* PWA */
+let dp;
+const iFab=document.getElementById('iFab');
+const iBtn=document.getElementById('iBannerBtn');
+const iHint=document.getElementById('iHint');
+const iDone=document.getElementById('iDone');
+
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();dp=e;
+  iFab.classList.add('show');
+  iBtn.style.display='inline-flex';
+  iHint.style.display='none';
+});
+
+function installApp(){
+  if(!dp)return;
+  dp.prompt();
+  dp.userChoice.then(r=>{
+    if(r.outcome==='accepted'){iFab.style.display='none';iBtn.style.display='none';}
+    dp=null;
+  });
+}
+
+window.addEventListener('appinstalled',()=>{
+  iFab.style.display='none';iBtn.style.display='none';
+  iHint.style.display='none';iDone.style.display='block';
+  dp=null;
+});
+
+/* SW */
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('/eslame/sw.js',{scope:'/eslame/'})
+    .then(r=>console.log('[SW]',r.scope))
+    .catch(e=>console.log('[SW] err',e));
+}
+</script>
+</body>
+</html>
